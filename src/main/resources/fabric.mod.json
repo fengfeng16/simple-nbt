@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "simple_nbt",
+  "version": "${version}",
+  "name": "Simple NBT",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/simple_nbt/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "app.netlify.jinzo.simple_nbt.client.Simple_nbtDataGenerator"
+    ],
+    "client": [
+      "app.netlify.jinzo.simple_nbt.client.Simple_nbtClient"
+    ],
+    "main": [
+      "app.netlify.jinzo.simple_nbt.Simple_nbt"
+    ]
+  },
+  "mixins": [
+    "simple_nbt.mixins.json",
+    {
+      "config": "simple_nbt.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
