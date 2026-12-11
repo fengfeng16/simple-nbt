@@ -1,0 +1,11 @@
+{
+  "key.category.simple_nbt.controls": "Simple NBT",
+  "key.simple_nbt.show": "Hold to show NBT",
+  "key.simple_nbt.menu": "Select NBT components",
+  "screen.simple_nbt.components": "NBT components",
+  "simple_nbt.search": "Search component IDs",
+  "simple_nbt.sort": "Sort %s",
+  "simple_nbt.available": "Available (%s)",
+  "simple_nbt.selected": "Shown (%s)",
+  "simple_nbt.filtered": "Filtered"
+}

@@ -1,0 +1,11 @@
+{
+  "key.category.simple_nbt.controls": "Simple NBT",
+  "key.simple_nbt.show": "按住显示 NBT",
+  "key.simple_nbt.menu": "选择 NBT 组件",
+  "screen.simple_nbt.components": "NBT 组件",
+  "simple_nbt.search": "搜索组件 ID",
+  "simple_nbt.sort": "排序 %s",
+  "simple_nbt.available": "可添加 (%s)",
+  "simple_nbt.selected": "已显示 (%s)",
+  "simple_nbt.filtered": "已过滤"
+}
