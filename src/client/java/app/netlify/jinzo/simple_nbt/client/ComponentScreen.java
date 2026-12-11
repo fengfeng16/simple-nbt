@@ -44,9 +44,19 @@ final class ComponentScreen extends Screen {
             b.setMessage(sortLabel());
             refresh(true);
         }).dimensions(width - 85, 23, 77, 20).build());
+        addDrawableChild(ButtonWidget.builder(customNbtLabel(), button -> {
+            Simple_nbtClient.showCustomNbt = !Simple_nbtClient.showCustomNbt;
+            button.setMessage(customNbtLabel());
+            Simple_nbtClient.save();
+        }).dimensions(width / 2 - 125, height - 24, 160, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), b -> close())
-                .dimensions(width / 2 - 45, height - 24, 90, 20).build());
+                .dimensions(width / 2 + 40, height - 24, 85, 20).build());
         refresh(true);
+    }
+
+    private Text customNbtLabel() {
+        return Text.translatable("simple_nbt.show_custom_nbt",
+                Text.translatable(Simple_nbtClient.showCustomNbt ? "options.on" : "options.off"));
     }
 
     private Text sortLabel() {

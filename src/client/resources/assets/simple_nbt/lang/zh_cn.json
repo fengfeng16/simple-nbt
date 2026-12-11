@@ -7,5 +7,6 @@
   "simple_nbt.sort": "排序 %s",
   "simple_nbt.available": "可添加 (%s)",
   "simple_nbt.selected": "已显示 (%s)",
-  "simple_nbt.filtered": "已过滤"
+  "simple_nbt.filtered": "已过滤",
+  "simple_nbt.show_custom_nbt": "显示自定义 NBT：%s"
 }

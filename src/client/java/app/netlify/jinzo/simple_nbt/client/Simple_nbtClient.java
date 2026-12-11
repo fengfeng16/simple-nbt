@@ -26,11 +26,16 @@ import java.util.*;
 public class Simple_nbtClient implements ClientModInitializer {
     static final Set<String> selected = new TreeSet<>();
     private static final Path file = FabricLoader.getInstance().getConfigDir().resolve("simple_nbt-components.txt");
+    static boolean showCustomNbt = true;
+    private static final String CUSTOM_NBT_DISABLED = "showCustomNbt=false";
     private boolean menuDown;
 
     public void onInitializeClient() {
         try {
-            if (Files.exists(file)) selected.addAll(Files.readAllLines(file));
+            if (Files.exists(file)) {
+                selected.addAll(Files.readAllLines(file));
+                showCustomNbt = !selected.remove(CUSTOM_NBT_DISABLED);
+            }
             else Collections.addAll(selected, "minecraft:damage", "minecraft:enchantments");
         } catch (IOException e) { log(e); }
         var category = KeyBinding.Category.create(Identifier.of("simple_nbt", "controls"));
@@ -46,6 +51,9 @@ public class Simple_nbtClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             var client = MinecraftClient.getInstance();
             if (client.world == null || !held(client, show)) return;
+            if (showCustomNbt) {
+                append(stack, net.minecraft.component.DataComponentTypes.CUSTOM_DATA, "minecraft:custom_data", client, lines);
+            }
             for (String name : selected) {
                 Identifier id = Identifier.tryParse(name);
                 if (!eligible(id)) continue;
@@ -86,7 +94,9 @@ public class Simple_nbtClient implements ClientModInitializer {
     }
 
     static void save() {
-        try { Files.write(file, selected); } catch (IOException e) { log(e); }
+        var settings = new ArrayList<>(selected);
+        if (!showCustomNbt) settings.add(CUSTOM_NBT_DISABLED);
+        try { Files.write(file, settings); } catch (IOException e) { log(e); }
     }
 
     private static void log(IOException e) {
